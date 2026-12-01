@@ -1,0 +1,25 @@
+{
+  "documents": [
+    {
+      "id": "ornek-eser-001",
+      "title": "Eserin Türkçe katalog başlığı",
+      "titleArabic": "عنوان الكتاب",
+      "author": "Müellifin adı",
+      "discipline": "Hadis / Tefsir / Fıkıh / Arapça",
+      "source": "Metnin alındığı güvenilir kaynak veya dijital koleksiyon",
+      "edition": "Yayınevi, basım yeri, yıl, baskı ve tahkik bilgisi (biliniyorsa)",
+      "rights": "Kamu malı / açık lisans / izin bilgisi / kullanım kısıtı",
+      "recordStatus": "review-needed",
+      "pages": [
+        {
+          "label": "Cilt 1, sayfa 25",
+          "text": "Buraya metnin sayfa veya bölüm metnini ekleyin."
+        },
+        {
+          "label": "Cilt 1, sayfa 26",
+          "text": "Sonraki sayfanın metni."
+        }
+      ]
+    }
+  ]
+}

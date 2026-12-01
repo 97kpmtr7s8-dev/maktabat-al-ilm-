@@ -2,69 +2,81 @@
 
 Arapça ve İslami ilimler için kaynak merkezli dijital araştırma ve öğrenme platformu.
 
-## Sürüm 0.3 — Kaynaklı bibliyografik katalog
+## Sürüm 0.4 — Kitap metinlerinde arama
 
-Bu güncelleme, ana sayfadan erişilebilen bir bibliyografik katalog ekler. Eser kimliği, müellif bilgisi ve belirli bir baskı/neşir/katalog kaydı birbirinden ayrı tutulur.
+Bu sürüm, bibliyografik katalogdan ayrı bir metin arama modülü ekler. Arama motoru, koleksiyonda yayımlanan metinleri ve kullanıcının yalnızca kendi tarayıcısına aktardığı TXT/JSON dosyalarını tarar.
+
+### Yeni özellikler
+
+- Arapça ve Türkçe kelime/ibare araması
+- Tam ibare, bütün kelimeler ve herhangi bir kelime eşleşme modları
+- Arapça hareke ve tatvîl işaretlerini arama sırasında yok sayma
+- Elif biçimleri ve elif maksûre için arama normalizasyonu
+- Eser, müellif, disiplin, kaynak ve cilt/sayfa etiketiyle sonuç gösterimi
+- TXT dosyası ve tanımlı JSON koleksiyonu içe aktarma
+- Kişisel dosyaları tarayıcıda IndexedDB ile saklama ve tek tek silme
+- Ortak, herkese açık metinler için manifest tabanlı koleksiyon yapısı
 
 ### Paketteki dosyalar
 
-- `index.html`: Ana sayfa; Dijital Kütüphane bağlantısı ve güncel aşama durumu
-- `kutuphane.html`: Bibliyografik katalog arayüzü
-- `kutuphane.css`: Katalog tasarımı
-- `kutuphane.js`: Arama, filtreleme, sıralama ve ayrıntı panelleri
-- `books.json`: Müellif, eser, baskı/neşir ve kaynak verileri
-- `README.md`: Proje ve veri ilkeleri
+- `index.html`: Ana sayfa; Metin Arama modülü bağlantısı eklenmiştir
+- `kutuphane.html`: Bibliyografik katalog; Metin Arama bağlantısı eklenmiştir
+- `metin-arama.html`: Yeni metin arama ekranı
+- `metin-arama.css`: Metin arama ekranı stilleri
+- `metin-arama.js`: Koleksiyonu yükleme, normalizasyon, arama ve tarayıcıya dosya aktarma kodu
+- `metinler/manifest.json`: Ortak metin koleksiyonunun dosya listesi
+- `metinler/demo-korpus.json`: Yalnızca teknik test için oluşturulmuş temsili Arapça metin
+- `metinler/belge-sablonu.json`: Gerçek eser metinleri için kayıt şablonu
+- `metinler/README.md`: Koleksiyona kaynaklı metin ekleme yönergesi
 
-Ana sayfanın mevcut `styles.css`, `app.js` ve `assets/` dosyaları korunur; bu pakette değiştirilmez.
+Mevcut `styles.css`, `app.js`, `kutuphane.css`, `kutuphane.js`, `books.json` ve `assets/` klasörü korunur. Bu güncelleme bunları değiştirmez.
 
-### Bu sürümün kapsamı
+## İlk test
 
-- 10 eser kaydı
-- 10 müellif kaydı
-- 5 ayrı baskı/neşir/katalog kaydı
-- 6 ilim alanı
-- 25 kaynak bağlantısı
+Yayın sonrası şu sayfayı açın:
 
-### Doğrulanan belirli katalog örnekleri
+`https://97kpmtr7s8-dev.github.io/maktabat-al-ilm-/metin-arama.html`
 
-- Mâlik b. Enes'in `al-Muwaṭṭaʾ` eseri için Perseus Catalog'da Dâr al-Gharb al-Islāmī, Beyrut, üçüncü baskı ve birinci baskı olarak iki ayrı kayıt bulunur. Katalogdaki `Notes` alanına yazılan isimler bu projede muhakkik/editör kabul edilmemiştir.
-- Şâfiî'nin `al-Risāla` eseri için bir Perseus kaydında Ahmed Şâkir açıkça `Editor` alanında gösterilir; aynı katalog kaydı Arapça ve bir cilt metin olarak tanımlar, fakat yayınevi/yıl bilgisi vermez. Ayrı bir HathiTrust kaynaklı kayıt Mustafa el-Bâbî el-Halebî, Mısır ve birinci baskı bilgilerini içerir; `Notes` alanındaki Muhammed Seyyid Kîlânî adı editör olarak yorumlanmamıştır.
-- Şâtıbî'nin `al-Muwāfaqāt` eserinin Dâr İbn Affân neşrine ait birinci cilt kaydı; Ebû Ubeyde Meşhûr b. Hasen Âl Selmân'ın metin neşri/ta'liki ve Bekr Ebû Zeyd'in takdimini belirtir. Basım yeri ve yayın yılı kaynak kaydında bulunmadığı için boş bırakılmıştır.
+Örnek aramalar:
 
-Bu kayıtların kaynak bağlantıları `books.json` içindeki `sources` dizisinde ve katalog arayüzündeki eser ayrıntılarında yer alır.
+- `رفع اليدين`
+- `الوضوء`
+- `طلب العلم`
 
-### Veri modeli
+İlk koleksiyondaki tek kayıt **temsili teknik test verisidir**. Herhangi bir klasik eserden, hadisten veya âlimden alıntı değildir; ilmî delil olarak kullanılmamalıdır.
 
-1. `authors`: Müellif kimliği, Arapça adı ve vefat bilgisi
-2. `works`: Eser düzeyindeki bibliyografik kayıt
-3. `editions`: Belirli baskı/neşir veya kataloglanmış metin kayıtları
-4. `sources`: Kayıtların dayandığı dış kaynaklar
+## Gerçek bir eseri ortak koleksiyona ekleme
 
-### Kayıt ilkeleri
+1. Eserin dijital metninin yayımlanmasına izin olup olmadığını kontrol edin. Klasik eserin kendisinin kamu malı olması, modern neşrin, dizginin veya dosyanın otomatik olarak serbestçe yayımlanabileceği anlamına gelmez.
+2. `metinler/belge-sablonu.json` dosyasını çoğaltın ve yeni bir isim verin.
+3. Eser, müellif, kaynak, baskı ve kullanım hakkı bilgilerini doldurun. Bilinmeyen alanları tahmin etmeyin.
+4. Metni `pages` dizisine ekleyin. `label` alanında mümkün olduğunca cilt/sayfa veya bölüm numarasını koruyun.
+5. Yeni JSON dosyasının yolunu `metinler/manifest.json` içindeki `documentFiles` dizisine ekleyin.
+6. JSON dosyasını ve güncellenmiş manifesti GitHub deposundaki aynı `metinler/` klasörüne yükleyin.
+7. Metin arama sayfasını yenileyin ve eserin başlığı, kaynak bilgisi ve sayfa etiketlerini kontrol edin.
 
-- Boş yayınevi, muhakkik, basım yeri, tarih, cilt veya sayfa alanları tahmin edilmez.
-- Katalog kaydının `Notes` alanında adı geçen kişi, açıkça `Editor` veya benzeri bir sorumluluk alanında gösterilmedikçe muhakkik/editör olarak yazılmaz.
-- Bir katalog kaydının listelenmesi, o baskının proje tarafından tercih edildiği veya tahkik bakımından üstün görüldüğü anlamına gelmez.
-- Katalogda baskı bilgisi bulunmaması, eserin baskısı olmadığı anlamına gelmez.
-- Yazma nüsha, matbu baskıdan ayrı kayıt türüdür. Bu sürümde yazma nüshalar henüz ayrı varlık olarak işlenmemiştir.
-- Harici bağlantı ilgili sağlayıcının kaydına gider; tam metnin bu sitede barındırıldığı anlamına gelmez.
-- Tam metin/PDF eklemeden önce telif, lisans ve kullanım koşulları kontrol edilmelidir.
-- `books.json` içindeki başlangıç bibliyografyası akademik neşir değerlendirmesi değildir; her alan, eser ve baskı düzeyinde genişletilerek doğrulanacaktır.
+## Kişisel metin aktarma
 
-### GitHub Pages'e yükleme
+Metin Arama ekranındaki dosya alanından `.txt` veya şablona uygun `.json` dosyası eklenebilir. Bu dosyalar sunucuya gönderilmez; yalnızca o tarayıcının siteye ait IndexedDB alanında saklanır. Başka kullanıcılar bu dosyaları göremez. Tarayıcı verileri temizlenirse veya depolama alanı kaldırılırsa yerel kayıtlar kaybolabilir; özgün dosyalarınızı ayrıca saklayın.
 
-1. ZIP arşivini bilgisayarınızda açın.
-2. Paketteki altı dosyayı GitHub deposunun ana dizinine yükleyin ve mevcut dosyaların üzerine yazılmasını onaylayın.
-3. `index.html`, `kutuphane.html`, `kutuphane.css`, `kutuphane.js` ve `books.json` dosyaları aynı ana dizinde olmalıdır.
-4. `styles.css`, `app.js` ve `assets/` klasörünü silmeyin veya değiştirmeyin.
-5. GitHub Pages dağıtımı tamamlandığında şu adresi açın: `https://97kpmtr7s8-dev.github.io/maktabat-al-ilm-/kutuphane.html`
+TXT dosyaları tek metin parçası olarak alınır; otomatik sayfa tespiti yapmaz. Sayfa/cilt bilgisinin korunması için JSON biçiminde ayrı `pages` kayıtları kullanın.
 
-### Yerel test
+## Bu sürümde olmayanlar
 
-`fetch()` ile JSON yüklendiği için HTML dosyasını doğrudan `file://` ile açmayın. Proje kökünde şu komutu çalıştırın:
+- PDF metin çıkarma ve OCR
+- Taranmış sayfalardan otomatik metin tanıma
+- Sunucu tarafında ortak kullanıcı yükleme alanı
+- Hesaplar arasında kişisel metin eşitleme
+- Büyük koleksiyonlar için sunucu tabanlı tam metin arama altyapısı
 
-```bash
-python3 -m http.server 8000
-```
+Bu sürüm küçük ve orta boy koleksiyonlar için tarayıcı tabanlı bir prototiptir. Çok büyük koleksiyonlara geçerken özel bir arama indeksi/veritabanı ve uygun barındırma mimarisi kurulmalıdır.
 
-Sonra `http://localhost:8000/kutuphane.html` adresini açın.
+## GitHub Pages'e yükleme
+
+1. ZIP dosyasını bilgisayarınızda açın.
+2. Paketteki `index.html`, `kutuphane.html`, `metin-arama.html`, `metin-arama.css`, `metin-arama.js` ve `metinler/` klasörünü deponun ana dizinine yükleyin.
+3. Var olan `styles.css`, `app.js`, `kutuphane.css`, `kutuphane.js`, `books.json` ve `assets/` dosyalarını silmeyin veya değiştirmeyin.
+4. `metinler/` klasörü depo kökünde bulunmalıdır; başka bir klasörün içine taşımayın.
+5. `Commit changes` ile kaydedin. GitHub Pages dağıtımı tamamlandığında metin arama sayfasını açın.
+
+GitHub Pages statik dosya yayımlar; bu sürümde yüklenen kişisel dosyalar GitHub'a aktarılmaz. Ortak koleksiyona eklenen her metin dosyası ise herkese açık olur.

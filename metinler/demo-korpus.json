@@ -1,0 +1,25 @@
+{
+  "documents": [
+    {
+      "id": "demo-arabic-search",
+      "title": "Arapça Arama Motoru — Teknik Deneme Metni",
+      "titleArabic": "نصّ تجريبي لاختبار محرّك البحث",
+      "author": "Mektebetü’l-İlim teknik test kaydı",
+      "discipline": "Teknik deneme",
+      "source": "Gerçek bir kitaptan alınmamıştır; yalnızca arama motorunu test etmek için oluşturulmuştur.",
+      "edition": "Uygulanmaz",
+      "rights": "Mektebetü’l-İlim tarafından oluşturulmuş temsili test metni",
+      "recordStatus": "demo",
+      "pages": [
+        {
+          "label": "Deneme bölümü 1",
+          "text": "هذا نص تجريبي أنشئ لاختبار محرّك البحث في مكتبة العلم، وليس اقتباساً من كتاب تراثي. عبارة رفع اليدين هنا مثال تقني فقط، ولا تنسب إلى حديث أو مؤلف أو مصدر. ويمكن اختبار البحث عن رفع اليدين مع التشكيل أو من دونه."
+        },
+        {
+          "label": "Deneme bölümü 2",
+          "text": "هذه فقرة ثانية لاختبار البحث عن الكلمات العربية. يمكن البحث عن كلمة الوضوء، أو عبارة طلب العلم، أو تركيب البحث في الكتب. هذا النص مصنوع للتجربة البرمجية ولا يصلح للاستشهاد العلمي."
+        }
+      ]
+    }
+  ]
+}

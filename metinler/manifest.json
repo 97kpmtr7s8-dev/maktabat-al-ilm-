@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "0.4",
+  "collectionTitle": "Mektebetü’l-İlim — Açık Metin Koleksiyonu",
+  "updatedAt": "2026-12-01",
+  "description": "GitHub Pages üzerinde yayımlanan, kaynak ve kullanım durumu açıkça belirtilmiş metin dosyalarının listesi.",
+  "documentFiles": [
+    "demo-korpus.json"
+  ]
+}
