@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "0.3",
+  "catalogTitle": "Mektebetü’l-İlim Bibliyografik Kataloğu",
+  "updatedAt": "2026-12-01",
+  "dataModel": {
+    "authors": "Müellif kimliği ve biyografik kayıtları",
+    "works": "Eser düzeyindeki bibliyografik kayıt",
+    "editions": "Belirli baskı/neşir/katalog kayıtları",
+    "sources": "Dış kaynakların merkezi listesi"
+  },
+  "recordCount": 10,
+  "authorCount": 10,
+  "editionRecordCount": 5,
+  "authors": [
+    {
+      "id": "author-bukhari-sahih",
+      "name": "Ebû Abdillâh Muhammed b. İsmâil el-Buhârî",
+      "nameArabic": "أبو عبد الله محمد بن إسماعيل البخاري",
+      "deathAH": 256,
+      "sourceIds": [
+        "src-01",
+        "src-02"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-muslim-sahih",
+      "name": "Ebü'l-Hüseyin Müslim b. el-Haccâc el-Kuşeyrî en-Nîsâbûrî",
+      "nameArabic": "أبو الحسين مسلم بن الحجاج القشيري النيسابوري",
+      "deathAH": 261,
+      "sourceIds": [
+        "src-03",
+        "src-04"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-malik-muwatta",
+      "name": "Mâlik b. Enes el-Asbahî el-Medenî",
+      "nameArabic": "مالك بن أنس الأصبحي المدني",
+      "deathAH": 179,
+      "sourceIds": [
+        "src-05",
+        "src-06"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-tirmidhi-jami",
+      "name": "Ebû Îsâ Muhammed b. Îsâ et-Tirmizî",
+      "nameArabic": "أبو عيسى محمد بن عيسى الترمذي",
+      "deathAH": 279,
+      "sourceIds": [
+        "src-07",
+        "src-08"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-tabari-jami-bayan",
+      "name": "Ebû Caʿfer Muhammed b. Cerîr et-Taberî",
+      "nameArabic": "أبو جعفر محمد بن جرير الطبري",
+      "deathAH": 310,
+      "sourceIds": [
+        "src-09",
+        "src-10"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-shafii-risala",
+      "name": "Ebû Abdillâh Muhammed b. İdrîs eş-Şâfiʿî",
+      "nameArabic": "أبو عبد الله محمد بن إدريس الشافعي",
+      "deathAH": 204,
+      "sourceIds": [
+        "src-11",
+        "src-12"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-ajurrumiyya-muqaddima",
+      "name": "Ebû Abdillâh Muhammed b. Muhammed es-Sanhâcî (İbn Âcurrûm)",
+      "nameArabic": "أبو عبد الله محمد بن محمد الصنهاجي ابن آجروم",
+      "deathAH": 723,
+      "sourceIds": [
+        "src-13",
+        "src-14"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-ibn-qudama-mughni",
+      "name": "Muvaffakuddîn Ebû Muhammed Abdullâh b. Ahmed b. Kudâme el-Makdisî",
+      "nameArabic": "موفق الدين أبو محمد عبد الله بن أحمد بن قدامة المقدسي",
+      "deathAH": 620,
+      "sourceIds": [
+        "src-15",
+        "src-16"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-dhahabi-siyar",
+      "name": "Şemseddîn Ebû Abdillâh Muhammed b. Ahmed ez-Zehebî",
+      "nameArabic": "شمس الدين أبو عبد الله محمد بن أحمد الذهبي",
+      "deathAH": 748,
+      "sourceIds": [
+        "src-17",
+        "src-18"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    },
+    {
+      "id": "author-shatibi-muwafaqat",
+      "name": "Ebû İshâk İbrâhîm b. Mûsâ eş-Şâtıbî el-Lahmî",
+      "nameArabic": "أبو إسحاق إبراهيم بن موسى الشاطبي اللخمي",
+      "deathAH": 790,
+      "sourceIds": [
+        "src-19",
+        "src-20",
+        "src-21"
+      ],
+      "verificationNote": "Müellif adı ve vefat tarihi için bağlantılı katalog/biyografi kayıtlarına başvurulmalıdır; ihtilaf veya farklı tarihler ayrıca not edilir."
+    }
+  ],
+  "works": [
+    {
+      "id": "bukhari-sahih",
+      "title": "Sahîh-i Buhârî",
+      "titleTransliteration": "el-Câmiʿu'l-müsnedü's-sahîhu'l-muhtasar min umûri Resûlillâh ve sünenihî ve eyyâmihî",
+      "titleArabic": "الجامع المسند الصحيح المختصر من أمور رسول الله صلى الله عليه وسلم وسننه وأيامه",
+      "authorId": "author-bukhari-sahih",
+      "discipline": "Hadis",
+      "subdiscipline": "Hadis külliyatı",
+      "language": "Arapça",
+      "description": "Hadislerin fıkıh bâblarına göre düzenlendiği temel hadis külliyatlarından biridir. Bu kayıt eser düzeyindedir; belirli bir nüsha veya tahkikli baskıyı temsil etmez.",
+      "sourceIds": [
+        "src-01",
+        "src-02"
+      ],
+      "editionRecordIds": [],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "muslim-sahih",
+      "title": "Sahîh-i Müslim",
+      "titleTransliteration": "el-Câmiʿu's-sahîh (Sahîh-i Müslim)",
+      "titleArabic": "الجامع الصحيح",
+      "authorId": "author-muslim-sahih",
+      "discipline": "Hadis",
+      "subdiscipline": "Hadis külliyatı",
+      "language": "Arapça",
+      "description": "Sünnî hadis literatürünün temel hadis derlemelerindendir. Bu kayıt eser düzeyindedir; belirli bir rivayet nüshası, baskı veya tahkik bilgisi içermez.",
+      "sourceIds": [
+        "src-03",
+        "src-04"
+      ],
+      "editionRecordIds": [],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "malik-muwatta",
+      "title": "el-Muvaṭṭaʾ",
+      "titleTransliteration": "el-Muvaṭṭaʾ",
+      "titleArabic": "الموطأ",
+      "authorId": "author-malik-muwatta",
+      "discipline": "Hadis",
+      "subdiscipline": "Hadis ve fıkıh rivayetleri",
+      "language": "Arapça",
+      "description": "Medine'de tedvin edilmiş, hadis ve fıkıh rivayetlerini bâblar hâlinde bir araya getiren erken dönem eserlerindendir. Farklı rivayet kolları ve nüshalar ayrıca kaydedilmelidir.",
+      "sourceIds": [
+        "src-05",
+        "src-06"
+      ],
+      "editionRecordIds": [
+        "muwatta-hathi-ara1",
+        "muwatta-hathi-ara9"
+      ],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "tirmidhi-jami",
+      "title": "el-Câmiʿ (Sünenü't-Tirmizî)",
+      "titleTransliteration": "el-Câmiʿ / el-Câmiʿu'l-kebîr",
+      "titleArabic": "الجامع",
+      "authorId": "author-tirmidhi-jami",
+      "discipline": "Hadis",
+      "subdiscipline": "Sünen ve câmiʿ türü",
+      "language": "Arapça",
+      "description": "Hadisleri konu başlıkları altında toplayan câmiʿ türündeki hadis eseridir. Müellif, rivayetlerin ardından hadis değerlendirmelerine ve fıkhî görüşlere de yer verir.",
+      "sourceIds": [
+        "src-07",
+        "src-08"
+      ],
+      "editionRecordIds": [],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "tabari-jami-bayan",
+      "title": "Câmiʿu'l-beyân ʿan teʾvîli âyi'l-Kurʾân",
+      "titleTransliteration": "Câmiʿu'l-beyân ʿan teʾvîli âyi'l-Kurʾân",
+      "titleArabic": "جامع البيان عن تأويل آي القرآن",
+      "authorId": "author-tabari-jami-bayan",
+      "discipline": "Tefsir",
+      "subdiscipline": "Rivayet ağırlıklı tefsir",
+      "language": "Arapça",
+      "description": "Kur'an ayetlerini sırasıyla ele alan; rivayetleri, kıraatleri, dil ve gramer açıklamalarını, ayrıca fıkhî ve kelâmî değerlendirmeleri içeren kapsamlı tefsir eseridir.",
+      "sourceIds": [
+        "src-09",
+        "src-10"
+      ],
+      "editionRecordIds": [],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "shafii-risala",
+      "title": "er-Risâle",
+      "titleTransliteration": "er-Risâle",
+      "titleArabic": "الرسالة",
+      "authorId": "author-shafii-risala",
+      "discipline": "Fıkıh Usulü",
+      "subdiscipline": "Usûl literatürünün erken dönemi",
+      "language": "Arapça",
+      "description": "Fıkıh usulü literatürünün erken dönem temel metinlerinden biridir. Katalog kaydı eser kimliğini belirtir; farklı rivayet, redaksiyon ve neşir meselelerini çözümlemez.",
+      "sourceIds": [
+        "src-11",
+        "src-12"
+      ],
+      "editionRecordIds": [
+        "risala-waqfeya-ara1",
+        "risala-hathi-ara1"
+      ],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "ajurrumiyya-muqaddima",
+      "title": "el-Mukaddimetü'l-Âcurrûmiyye",
+      "titleTransliteration": "el-Mukaddimetü'l-Âcurrûmiyye",
+      "titleArabic": "المقدمة الآجرومية",
+      "authorId": "author-ajurrumiyya-muqaddima",
+      "discipline": "Arapça",
+      "subdiscipline": "Nahiv",
+      "language": "Arapça",
+      "description": "Arapça nahiv öğretiminde yaygın biçimde okutulan muhtasar bir gramer metnidir. Şerh, hâşiye ve farklı neşirler bağımsız bibliyografik kayıtlar olarak ele alınmalıdır.",
+      "sourceIds": [
+        "src-13",
+        "src-14"
+      ],
+      "editionRecordIds": [],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "ibn-qudama-mughni",
+      "title": "el-Muğnî",
+      "titleTransliteration": "el-Muğnî (Şerhu Muhtasari'l-Hırakî) ",
+      "titleArabic": "المغني",
+      "authorId": "author-ibn-qudama-mughni",
+      "discipline": "Fıkıh",
+      "subdiscipline": "Hanbelî fıkhı ve mukayeseli fıkıh",
+      "language": "Arapça",
+      "description": "İbn Kudâme'nin el-Hırakî'nin Muhtasar'ı üzerine yazdığı geniş fıkıh şerhidir. Eser, meseleleri açıklarken mezheplerin görüşlerine ve delillerine de yer verir.",
+      "sourceIds": [
+        "src-15",
+        "src-16"
+      ],
+      "editionRecordIds": [],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "dhahabi-siyar",
+      "title": "Siyeru aʿlâmi'n-nübelâʾ",
+      "titleTransliteration": "Siyeru aʿlâmi'n-nübelâʾ",
+      "titleArabic": "سير أعلام النبلاء",
+      "authorId": "author-dhahabi-siyar",
+      "discipline": "Ricâl ve Tabakāt",
+      "subdiscipline": "Biyografi ve terâcim",
+      "language": "Arapça",
+      "description": "Hz. Peygamber döneminden müellifin yaşadığı döneme kadar farklı nesillerden şahısların biyografilerini ve rivayetlerini ele alan geniş hacimli terâcim eseridir.",
+      "sourceIds": [
+        "src-17",
+        "src-18"
+      ],
+      "editionRecordIds": [],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    },
+    {
+      "id": "shatibi-muwafaqat",
+      "title": "el-Muvâfakât",
+      "titleTransliteration": "el-Muvâfakât fî usûli'ş-şerîʿa",
+      "titleArabic": "الموافقات",
+      "authorId": "author-shatibi-muwafaqat",
+      "discipline": "Fıkıh Usulü",
+      "subdiscipline": "Makāsıd ve usûl düşüncesi",
+      "language": "Arapça",
+      "description": "Fıkıh usulü ve şer'î maksatlar üzerine yazılmış temel eserlerdendir. Farklı neşirlerin tahkik ve açıklama tercihleri ayrı baskı kayıtlarında gösterilmelidir.",
+      "sourceIds": [
+        "src-19",
+        "src-20",
+        "src-21"
+      ],
+      "editionRecordIds": [
+        "muwafaqat-dar-ibn-affan-v1"
+      ],
+      "fullTextStatus": "Bu platformda tam metin bulunmuyor.",
+      "recordStatus": "Kısmen doğrulanmış bibliyografik başlangıç kaydı",
+      "recordNote": "Bu kayıt eser düzeyindedir. Belirli bir nüsha veya baskının künyesi yerine geçmez."
+    }
+  ],
+  "editions": [
+    {
+      "id": "muwatta-hathi-ara1",
+      "workId": "malik-muwatta",
+      "title": "al-Muwaṭṭaʾ — Hathi-ara1 katalog kaydı",
+      "editor": null,
+      "publisher": "Dār al-Gharb al-Islāmī",
+      "publicationPlace": "Beyrut",
+      "publicationYear": null,
+      "editionStatement": "3. baskı",
+      "volumeCount": null,
+      "language": "Arapça",
+      "recordType": "printed_edition_catalogue",
+      "sourceIds": [
+        "src-22"
+      ],
+      "verificationNote": "Yayınevi, basım yeri ve üçüncü baskı bilgisi katalog kaydında yer alır; yayın yılı ve editör alanı bu kayıtta belirtilmemiştir.",
+      "catalogNotes": "Katalogun Notes alanında Muḥammad al-Shādhilī al-Nayfar ve ʿAbd Allāh ibn Ibrāhīm al-Anṣārī adları listelenir; kayıt bunları açıkça muhakkik/editör olarak tanımlamaz."
+    },
+    {
+      "id": "muwatta-hathi-ara9",
+      "workId": "malik-muwatta",
+      "title": "al-Muwaṭṭaʾ — Hathi-ara9 katalog kaydı",
+      "editor": null,
+      "publisher": "Dār al-Gharb al-Islāmī",
+      "publicationPlace": "Beyrut",
+      "publicationYear": null,
+      "editionStatement": "1. baskı",
+      "volumeCount": null,
+      "language": "Arapça",
+      "recordType": "printed_edition_catalogue",
+      "sourceIds": [
+        "src-23"
+      ],
+      "verificationNote": "Yayınevi, basım yeri ve birinci baskı bilgisi katalog kaydında yer alır. Notes alanındaki isimler editör bilgisi olarak yorumlanmamıştır.",
+      "catalogNotes": "Katalogun Notes alanında ʿAbd Allāh b. Maslama al-Qaʿnabī ve ʿAbd al-Majīd Turkī adları listelenir; kayıt bunları açıkça muhakkik/editör olarak tanımlamaz."
+    },
+    {
+      "id": "risala-waqfeya-ara1",
+      "workId": "shafii-risala",
+      "title": "al-Risāla — Waqfeya-ara1 katalog kaydı",
+      "editor": "Ahmed Muhammed Şâkir",
+      "publisher": null,
+      "publicationPlace": null,
+      "publicationYear": null,
+      "editionStatement": null,
+      "volumeCount": "1 cilt (katalog tanımı)",
+      "language": "Arapça",
+      "recordType": "catalogued_text_record",
+      "sourceIds": [
+        "src-24"
+      ],
+      "verificationNote": "Katalog kaydında Ahmed Şâkir Editor alanında gösterilir; fiziksel tanım bir cilt metin kaydıdır. Yayınevi, basım yeri ve yıl bu kayıtta belirtilmemiştir."
+    },
+    {
+      "id": "risala-hathi-ara1",
+      "workId": "shafii-risala",
+      "title": "al-Risāla — Hathi-ara1 katalog kaydı",
+      "editor": null,
+      "publisher": "Mustafa al-Babi al-Halabi",
+      "publicationPlace": "Mısır",
+      "publicationYear": null,
+      "editionStatement": "1. baskı",
+      "volumeCount": null,
+      "language": "Arapça",
+      "recordType": "printed_edition_catalogue",
+      "sourceIds": [
+        "src-25"
+      ],
+      "verificationNote": "Yayınevi, basım yeri ve birinci baskı ifadesi katalog kaydında yer alır; yayın yılı ve açık editör/muhakkik alanı bu kayıtta belirtilmemiştir.",
+      "catalogNotes": "Katalogun Notes alanında Muḥammad Sayyid Kīlānī adı geçer; kayıt sayfasında bu kişi Editor alanında gösterilmemiştir."
+    },
+    {
+      "id": "muwafaqat-dar-ibn-affan-v1",
+      "workId": "shatibi-muwafaqat",
+      "title": "el-Muvâfakât — Dâr İbn Affân neşri, I. cilt",
+      "editor": "Ebû Ubeyde Meşhûr b. Hasen Âl Selmân",
+      "forewordBy": "Bekr Ebû Zeyd",
+      "publisher": "Dâr İbn Affân",
+      "publicationPlace": null,
+      "publicationYear": null,
+      "editionStatement": null,
+      "volumeCount": "I. cilt kaydı",
+      "language": "Arapça",
+      "recordType": "volume_edition_record",
+      "sourceIds": [
+        "src-20"
+      ],
+      "verificationNote": "Kaynak belirli bir cildin neşir künyesini tanımlar; muhakkik, takdim eden ve yayınevi belirtilmiştir. Basım yeri ve yayın yılı kaynak kaydında yer almamaktadır."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-01",
+      "title": "İslam Müzesi — Sahîh-i Buhârî eser kaydı",
+      "url": "https://islam.museum/en/work/sahih-al-bukhari/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Eserin Arapça adı, müellifi ve eser tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-02",
+      "title": "Sunnah.com — Sahîh-i Buhârî hakkında",
+      "url": "https://sunnah.com/bukhari/about",
+      "institution": "Sunnah.com",
+      "recordType": "work_or_author_reference",
+      "supports": "Müellif ve eserin genel tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-03",
+      "title": "İslam Müzesi — Müslim b. el-Haccâc biyografisi",
+      "url": "https://www.islam.museum/en/person/muslim-ibn-al-hajjaj/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Müellifin kimliği ve vefat tarihi",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-04",
+      "title": "Sunnah.com — Sahîh-i Müslim hakkında",
+      "url": "https://sunnah.com/muslim/about",
+      "institution": "Sunnah.com",
+      "recordType": "work_or_author_reference",
+      "supports": "Eser ve müellif tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-05",
+      "title": "Perseus Catalog — el-Muvaṭṭaʾ eser kaydı",
+      "url": "https://catalog.perseus.tufts.edu/catalog/urn:cts:arabicLit:0179MalikIbnAnas.Muwatta",
+      "institution": "Perseus Catalog",
+      "recordType": "work_or_author_reference",
+      "supports": "Eser başlığı, müellif ve farklı baskı kayıtlarının ayrımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-06",
+      "title": "Islamic Awareness — Mālik'in el-Muvaṭṭaʾ nüsha parçası",
+      "url": "https://www.islamic-awareness.org/hadith/perf731",
+      "institution": "Islamic Awareness",
+      "recordType": "work_or_author_reference",
+      "supports": "Mâlik'in vefat tarihi ve erken dönem yazma parçası hakkında bilgi",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-07",
+      "title": "Sunnah.com — Câmiʿu't-Tirmizî hakkında",
+      "url": "https://sunnah.com/tirmidhi/about",
+      "institution": "Sunnah.com",
+      "recordType": "work_or_author_reference",
+      "supports": "Müellifin tam adı, vefat tarihi ve eserin genel tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-08",
+      "title": "İslam Müzesi — Câmiʿu't-Tirmizî eser kaydı",
+      "url": "https://www.islam.museum/en/work/jami-al-tirmidhi/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Eser başlığı ve müellif bilgisi",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-09",
+      "title": "İslam Müzesi — Câmiʿu'l-beyân eser kaydı",
+      "url": "https://www.islam.museum/en/work/jami-al-bayan/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Arapça eser adı, müellif, vefat tarihi ve eser yöntemi hakkında tanıtım",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-10",
+      "title": "İslam Müzesi — Türkçe eser kaydı",
+      "url": "https://www.islam.museum/tr/work/jami-al-bayan/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Eser ve müellifin Türkçe tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-11",
+      "title": "Perseus Catalog — er-Risâle eser kaydı",
+      "url": "https://catalog.perseus.org/catalog/urn:cts:arabicLit:0204IbnIdrisShafici.Risala",
+      "institution": "Perseus Catalog",
+      "recordType": "work_or_author_reference",
+      "supports": "Eser başlığı, müellif ve kataloglanmış baskı kayıtları",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-12",
+      "title": "İhyâ us-Sünne — er-Risâle kitap kaydı",
+      "url": "https://www.ihyaussunnah.co.uk/kutub/al-risala-li-l-shafii",
+      "institution": "Ihya us-Sunnah",
+      "recordType": "work_or_author_reference",
+      "supports": "Müellif, vefat tarihi ve çevrimiçi metin/baskı tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-13",
+      "title": "Birmingham Üniversitesi — el-Mukaddimetü'l-Âcurrûmiyye yazma katalog kaydı",
+      "url": "https://calmview.bham.ac.uk/Record.aspx?id=XMingana%2FIslamic+Arabic%2F1594&src=CalmView.Catalog",
+      "institution": "University of Birmingham · Cadbury Research Library",
+      "recordType": "work_or_author_reference",
+      "supports": "Arapça başlık, müellif adı, 723 H vefat kaydı ve yazma tanımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-14",
+      "title": "NYU/Columbia Arabic Collections Online — 1283 H baskı kaydı",
+      "url": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003142/1",
+      "institution": "NYU / Columbia Arabic Collections Online",
+      "recordType": "work_or_author_reference",
+      "supports": "Eserin kataloglanmış bir baskısına ait yayın yeri, tarih ve katalog numarası",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-15",
+      "title": "İslam Müzesi — el-Muğnî eser kaydı",
+      "url": "https://www.islam.museum/en/work/al-mughni/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Eserin Muhtasarü'l-Hırakî üzerine şerh oluşu ve yöntem tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-16",
+      "title": "İslam Müzesi — İbn Kudâme biyografisi",
+      "url": "https://islam.museum/tr/person/ibn-qudama-al-maqdisi/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Müellifin kimliği ve 620 H vefat tarihi",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-17",
+      "title": "İslam Müzesi — Siyeru aʿlâmi'n-nübelâʾ eser kaydı",
+      "url": "https://www.islam.museum/en/work/siyar-alam-nubala/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Eserin müellifi, vefat tarihi ve kapsamı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-18",
+      "title": "Kutub — Siyeru aʿlâmi'n-nübelâʾ neşir künyesi",
+      "url": "https://kutub.io/en/book/10906/1",
+      "institution": "Kutub",
+      "recordType": "work_or_author_reference",
+      "supports": "Şuayb el-Arnaût gözetimindeki neşrin editör, yayınevi, tarih ve cilt bilgileri",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-19",
+      "title": "İslam Müzesi — Ebû İshak eş-Şâtıbî biyografisi",
+      "url": "https://www.islam.museum/en/person/abu-ishaq-al-shatibi/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Müellifin kimliği, eser listesi ve 790 H vefat tarihi",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-20",
+      "title": "İslam Müzesi — el-Muvâfakât, Dâr İbn Affân neşri",
+      "url": "https://www.islam.museum/en/source/muwafaqat-mashhur-ibn-affan-v1/",
+      "institution": "Islam Museum",
+      "recordType": "work_or_author_reference",
+      "supports": "Tahkik, mukaddime ve yayınevi bilgisi içeren belirli bir baskı kaydı",
+      "reviewStatus": "Bu güncelleme sırasında katalog sayfasındaki ilgili alanlar kontrol edildi.",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-21",
+      "title": "İhyâ us-Sünne — el-Muvâfakât kitap kaydı",
+      "url": "https://www.ihyaussunnah.co.uk/kutub/al-muwafaqat",
+      "institution": "Ihya us-Sunnah",
+      "recordType": "work_or_author_reference",
+      "supports": "Müellif, vefat tarihi ve eser tanıtımı",
+      "reviewStatus": "Bağlantı ve kayıt kapsamı gözden geçirildi",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-22",
+      "title": "Perseus Catalog — al-Muwaṭṭaʾ, Hathi-ara1 baskı kaydı",
+      "url": "https://catalog.perseus.tufts.edu/catalog/urn:cts:arabicLit:0179MalikIbnAnas.Muwatta.Hathi-ara1",
+      "institution": "Perseus Catalog",
+      "recordType": "edition_catalog_record",
+      "supports": "Katalog kaydı: Dârü’l-Garbi’l-İslâmî, Beyrut, üçüncü baskı; editör ve yayın yılı bu kayıtta belirtilmemiş.",
+      "reviewStatus": "Bu güncelleme sırasında katalog sayfasındaki ilgili alanlar kontrol edildi.",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-23",
+      "title": "Perseus Catalog — al-Muwaṭṭaʾ, Hathi-ara9 baskı kaydı",
+      "url": "https://catalog.perseus.tufts.edu/catalog/urn:cts:arabicLit:0179MalikIbnAnas.Muwatta.Hathi-ara9",
+      "institution": "Perseus Catalog",
+      "recordType": "edition_catalog_record",
+      "supports": "Katalog kaydı: Dârü’l-Garbi’l-İslâmî, Beyrut, birinci baskı; kayıtta ayrıca nüsha/edisyon ilişkili isimler listelenir.",
+      "reviewStatus": "Bu güncelleme sırasında katalog sayfasındaki ilgili alanlar kontrol edildi.",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-24",
+      "title": "Perseus Catalog — er-Risâle, Waqfeya-ara1 kaydı",
+      "url": "https://catalog.perseus.org/catalog/urn:cts:arabicLit:0204IbnIdrisShafici.Risala.Waqfeya-ara1",
+      "institution": "Perseus Catalog",
+      "recordType": "edition_catalog_record",
+      "supports": "Katalogda muhakkik/editör Ahmed Şâkir olarak kayıtlı; dil Arapça, fiziksel tanım bir cilt. Yayınevi, basım yeri ve yıl bu kayıtta belirtilmemiş.",
+      "reviewStatus": "Bu güncelleme sırasında katalog sayfasındaki ilgili alanlar kontrol edildi.",
+      "lastReviewed": "2026-12-01"
+    },
+    {
+      "id": "src-25",
+      "title": "Perseus Catalog — er-Risâle, Hathi-ara1 baskı kaydı",
+      "url": "https://catalog.perseus.org/catalog/urn:cts:arabicLit:0204IbnIdrisShafici.Risala.Hathi-ara1",
+      "institution": "Perseus Catalog",
+      "recordType": "edition_catalog_record",
+      "supports": "Katalog kaydı: Mustafa el-Bâbî el-Halebî, Mısır, birinci baskı. Kayıt notunda Muhammed Seyyid Kîlânî adı geçer; bu kayıtta muhakkik alanına açıkça yazılmamıştır.",
+      "reviewStatus": "Bu güncelleme sırasında katalog sayfasındaki ilgili alanlar kontrol edildi.",
+      "lastReviewed": "2026-12-01"
+    }
+  ],
+  "catalogPolicy": [
+    "Eser, müellif ve baskı/neşir kayıtları ayrı varlıklar olarak tutulur.",
+    "Boş olan yayınevi, muhakkik, basım yeri, tarih, cilt ve sayfa alanları tahmin edilmez.",
+    "Katalogda birden fazla baskı kaydı bulunması, bunlardan birinin proje tarafından tercih edildiği anlamına gelmez.",
+    "Harici bağlantılar, sağlayıcının kendi katalog veya tanıtım kayıtlarına götürür; tam metin barındırıldığı anlamına gelmez.",
+    "Yazma nüsha kaydı, matbu baskı kaydıyla aynı şey değildir; ayrı bir kayıt türünde tutulmalıdır."
+  ]
+}

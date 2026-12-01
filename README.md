@@ -2,32 +2,69 @@
 
 Arapça ve İslami ilimler için kaynak merkezli dijital araştırma ve öğrenme platformu.
 
-## Sürüm 0.2 — Dijital kütüphane başlangıcı
+## Sürüm 0.3 — Kaynaklı bibliyografik katalog
 
-Bu depo, GitHub Pages üzerinde yayımlanabilen statik bir web uygulamasıdır.
+Bu güncelleme, ana sayfadan erişilebilen bir bibliyografik katalog ekler. Eser kimliği, müellif bilgisi ve belirli bir baskı/neşir/katalog kaydı birbirinden ayrı tutulur.
 
-- `index.html`: Proje ana sayfası ve araştırma modülleri
-- `styles.css`: Ana tasarım sistemi ve mobil uyum
-- `app.js`: Ana sayfadaki mobil menü ve modül araması
-- `kutuphane.html`: Dijital kütüphane kataloğu arayüzü
-- `kutuphane.css`: Kütüphane sayfasının stilleri
-- `kutuphane.js`: Örnek katalog kayıtları, eser arama ve ilim dalı filtresi
-- `assets/favicon.svg`: Site simgesi
-- `.nojekyll`: GitHub Pages'in Jekyll işlemesini devre dışı bırakır
+### Paketteki dosyalar
 
-## Dijital kütüphane özellikleri
+- `index.html`: Ana sayfa; Dijital Kütüphane bağlantısı ve güncel aşama durumu
+- `kutuphane.html`: Bibliyografik katalog arayüzü
+- `kutuphane.css`: Katalog tasarımı
+- `kutuphane.js`: Arama, filtreleme, sıralama ve ayrıntı panelleri
+- `books.json`: Müellif, eser, baskı/neşir ve kaynak verileri
+- `README.md`: Proje ve veri ilkeleri
 
-- Eser adı, Arapça başlık, müellif ve ilim dalı üzerinden tarayıcı içi arama
-- Hadis, tefsir, fıkıh, fıkıh usulü, Arapça ve ricâl/tabakāt filtreleri
-- Her kayıt için açıklayıcı katalog notu
-- Mobil uyumlu katalog kartları
+Ana sayfanın mevcut `styles.css`, `app.js` ve `assets/` dosyaları korunur; bu pakette değiştirilmez.
 
-**Veri sınırı:** Katalogdaki 10 kayıt başlangıç amaçlı temel eser/müellif kayıtlarıdır. Bu sürümde kitapların tam metinleri, PDF dosyaları, belirli baskı/tahkik künyeleri, cilt/sayfa alanları veya harici veri tabanı bağlantısı bulunmaz. Kayıtlar tam bibliyografik doğrulama ve nüsha bilgileri eklenerek aşamalı biçimde geliştirilecektir. Telif ve kullanım izinleri kontrol edilmeden kitap dosyası yayımlanmayacaktır.
+### Bu sürümün kapsamı
 
-## Yerel olarak görüntüleme
+- 10 eser kaydı
+- 10 müellif kaydı
+- 5 ayrı baskı/neşir/katalog kaydı
+- 6 ilim alanı
+- 25 kaynak bağlantısı
 
-`index.html` dosyasını veya `kutuphane.html` dosyasını bir web tarayıcısında açabilirsiniz. Katalog verisi JavaScript dosyasında bulunduğundan yerel denemede ek sunucu gerekmez.
+### Doğrulanan belirli katalog örnekleri
 
-## GitHub Pages ile yayımlama
+- Mâlik b. Enes'in `al-Muwaṭṭaʾ` eseri için Perseus Catalog'da Dâr al-Gharb al-Islāmī, Beyrut, üçüncü baskı ve birinci baskı olarak iki ayrı kayıt bulunur. Katalogdaki `Notes` alanına yazılan isimler bu projede muhakkik/editör kabul edilmemiştir.
+- Şâfiî'nin `al-Risāla` eseri için bir Perseus kaydında Ahmed Şâkir açıkça `Editor` alanında gösterilir; aynı katalog kaydı Arapça ve bir cilt metin olarak tanımlar, fakat yayınevi/yıl bilgisi vermez. Ayrı bir HathiTrust kaynaklı kayıt Mustafa el-Bâbî el-Halebî, Mısır ve birinci baskı bilgilerini içerir; `Notes` alanındaki Muhammed Seyyid Kîlânî adı editör olarak yorumlanmamıştır.
+- Şâtıbî'nin `al-Muwāfaqāt` eserinin Dâr İbn Affân neşrine ait birinci cilt kaydı; Ebû Ubeyde Meşhûr b. Hasen Âl Selmân'ın metin neşri/ta'liki ve Bekr Ebû Zeyd'in takdimini belirtir. Basım yeri ve yayın yılı kaynak kaydında bulunmadığı için boş bırakılmıştır.
 
-Depo kök dizininde `index.html` bulunmalıdır. GitHub deposunda **Settings → Pages → Build and deployment** bölümünden kaynağı **Deploy from a branch**, dalı `main`, klasörü `/(root)` seçin. Site, GitHub Pages tarafından otomatik yayımlanır.
+Bu kayıtların kaynak bağlantıları `books.json` içindeki `sources` dizisinde ve katalog arayüzündeki eser ayrıntılarında yer alır.
+
+### Veri modeli
+
+1. `authors`: Müellif kimliği, Arapça adı ve vefat bilgisi
+2. `works`: Eser düzeyindeki bibliyografik kayıt
+3. `editions`: Belirli baskı/neşir veya kataloglanmış metin kayıtları
+4. `sources`: Kayıtların dayandığı dış kaynaklar
+
+### Kayıt ilkeleri
+
+- Boş yayınevi, muhakkik, basım yeri, tarih, cilt veya sayfa alanları tahmin edilmez.
+- Katalog kaydının `Notes` alanında adı geçen kişi, açıkça `Editor` veya benzeri bir sorumluluk alanında gösterilmedikçe muhakkik/editör olarak yazılmaz.
+- Bir katalog kaydının listelenmesi, o baskının proje tarafından tercih edildiği veya tahkik bakımından üstün görüldüğü anlamına gelmez.
+- Katalogda baskı bilgisi bulunmaması, eserin baskısı olmadığı anlamına gelmez.
+- Yazma nüsha, matbu baskıdan ayrı kayıt türüdür. Bu sürümde yazma nüshalar henüz ayrı varlık olarak işlenmemiştir.
+- Harici bağlantı ilgili sağlayıcının kaydına gider; tam metnin bu sitede barındırıldığı anlamına gelmez.
+- Tam metin/PDF eklemeden önce telif, lisans ve kullanım koşulları kontrol edilmelidir.
+- `books.json` içindeki başlangıç bibliyografyası akademik neşir değerlendirmesi değildir; her alan, eser ve baskı düzeyinde genişletilerek doğrulanacaktır.
+
+### GitHub Pages'e yükleme
+
+1. ZIP arşivini bilgisayarınızda açın.
+2. Paketteki altı dosyayı GitHub deposunun ana dizinine yükleyin ve mevcut dosyaların üzerine yazılmasını onaylayın.
+3. `index.html`, `kutuphane.html`, `kutuphane.css`, `kutuphane.js` ve `books.json` dosyaları aynı ana dizinde olmalıdır.
+4. `styles.css`, `app.js` ve `assets/` klasörünü silmeyin veya değiştirmeyin.
+5. GitHub Pages dağıtımı tamamlandığında şu adresi açın: `https://97kpmtr7s8-dev.github.io/maktabat-al-ilm-/kutuphane.html`
+
+### Yerel test
+
+`fetch()` ile JSON yüklendiği için HTML dosyasını doğrudan `file://` ile açmayın. Proje kökünde şu komutu çalıştırın:
+
+```bash
+python3 -m http.server 8000
+```
+
+Sonra `http://localhost:8000/kutuphane.html` adresini açın.
