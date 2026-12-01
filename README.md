@@ -2,28 +2,32 @@
 
 Arapça ve İslami ilimler için kaynak merkezli dijital araştırma ve öğrenme platformu.
 
-## İlk sürüm
+## Sürüm 0.2 — Dijital kütüphane başlangıcı
 
-Bu depo, GitHub Pages üzerinde yayımlanabilecek statik web arayüzü prototipidir.
+Bu depo, GitHub Pages üzerinde yayımlanabilen statik bir web uygulamasıdır.
 
-- `index.html`: Ana sayfa ve modül tanıtımları
-- `styles.css`: Görsel tasarım ve mobil uyum
-- `app.js`: Mobil menü ve modül alanlarında basit istemci tarafı arama
+- `index.html`: Proje ana sayfası ve araştırma modülleri
+- `styles.css`: Ana tasarım sistemi ve mobil uyum
+- `app.js`: Ana sayfadaki mobil menü ve modül araması
+- `kutuphane.html`: Dijital kütüphane kataloğu arayüzü
+- `kutuphane.css`: Kütüphane sayfasının stilleri
+- `kutuphane.js`: Örnek katalog kayıtları, eser arama ve ilim dalı filtresi
 - `assets/favicon.svg`: Site simgesi
+- `.nojekyll`: GitHub Pages'in Jekyll işlemesini devre dışı bırakır
 
-**Önemli:** Bu sürümde Kur'an, hadis veya kitap veri tabanı bulunmaz. Arama alanı yalnızca sayfadaki araştırma modüllerini filtreler. Gerçek kaynak koleksiyonu ve arama altyapısı sonraki geliştirme aşamalarında eklenecektir.
+## Dijital kütüphane özellikleri
+
+- Eser adı, Arapça başlık, müellif ve ilim dalı üzerinden tarayıcı içi arama
+- Hadis, tefsir, fıkıh, fıkıh usulü, Arapça ve ricâl/tabakāt filtreleri
+- Her kayıt için açıklayıcı katalog notu
+- Mobil uyumlu katalog kartları
+
+**Veri sınırı:** Katalogdaki 10 kayıt başlangıç amaçlı temel eser/müellif kayıtlarıdır. Bu sürümde kitapların tam metinleri, PDF dosyaları, belirli baskı/tahkik künyeleri, cilt/sayfa alanları veya harici veri tabanı bağlantısı bulunmaz. Kayıtlar tam bibliyografik doğrulama ve nüsha bilgileri eklenerek aşamalı biçimde geliştirilecektir. Telif ve kullanım izinleri kontrol edilmeden kitap dosyası yayımlanmayacaktır.
 
 ## Yerel olarak görüntüleme
 
-`index.html` dosyasını bir web tarayıcısında açabilirsiniz.
+`index.html` dosyasını veya `kutuphane.html` dosyasını bir web tarayıcısında açabilirsiniz. Katalog verisi JavaScript dosyasında bulunduğundan yerel denemede ek sunucu gerekmez.
 
 ## GitHub Pages ile yayımlama
 
-1. GitHub'da `mektebetul-ilim` adında yeni bir depo oluşturun.
-2. Bu klasördeki dosyaları deponun kök dizinine yükleyin.
-3. Depoda **Settings → Pages** bölümünü açın.
-4. **Build and deployment** altında **Deploy from a branch** seçin.
-5. Branch olarak `main`, klasör olarak `/ (root)` seçip **Save** düğmesine basın.
-6. Yayın adresi aynı Pages bölümünde görünür.
-
-GitHub Pages statik HTML, CSS ve JavaScript dosyalarını yayımlamak için uygundur. Depo herkese açık olacaksa içine özel belge, kişisel veri, parola veya erişim anahtarı koymayın.
+Depo kök dizininde `index.html` bulunmalıdır. GitHub deposunda **Settings → Pages → Build and deployment** bölümünden kaynağı **Deploy from a branch**, dalı `main`, klasörü `/(root)` seçin. Site, GitHub Pages tarafından otomatik yayımlanır.

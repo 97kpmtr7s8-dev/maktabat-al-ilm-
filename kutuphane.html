@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mektebetü'l-İlim dijital kütüphanesi: Arapça ve İslami ilimlere ait eserler için başlangıç kataloğu.">
+  <meta name="theme-color" content="#14251f">
+  <title>Dijital Kütüphane | Mektebetü’l-İlim</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="kutuphane.css">
+  <script src="kutuphane.js" defer></script>
+</head>
+<body class="library-page">
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Mektebetü'l-İlim ana sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M7 12.5c6.8-2.5 12.4-1.6 17 2.1v22c-4.6-3.7-10.2-4.6-17-2.1v-22Z"/><path d="M41 12.5c-6.8-2.5-12.4-1.6-17 2.1v22c4.6-3.7 10.2-4.6 17-2.1v-22Z"/><path d="M24 14.6v22M12 18.2c3.2-.4 6.2.1 9 1.6M36 18.2c-3.2-.4-6.2.1-9 1.6"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Mektebetü’l-İlim</strong><small>مكتبة العلم</small></span>
+      </a>
+      <nav class="library-nav" aria-label="Sayfa menüsü">
+        <a href="index.html">Ana sayfa</a>
+        <a href="#catalog" class="library-nav-cta">Kataloğu incele</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="library-hero">
+      <div class="container library-hero-inner">
+        <div class="library-breadcrumb"><a href="index.html">Ana sayfa</a><span> / </span><span>Dijital Kütüphane</span></div>
+        <span class="section-kicker">MEKTEBETÜ’L-İLİM · DİJİTAL KOLEKSİYON</span>
+        <h1>İlim mirasını<br><em>keşfetmeye başla.</em></h1>
+        <p>İslami ilimlere ve Arapça literatüre ait eserler için başlangıç kataloğu. Eser adına, Arapça başlığa, müellife veya ilim dalına göre ara.</p>
+        <div class="library-stats" aria-label="Katalog özeti">
+          <div><strong id="total-count">10</strong><span>KATALOG KAYDI</span></div>
+          <div><strong id="subject-count">6</strong><span>İLİM ALANI</span></div>
+          <div><strong>0</strong><span>TAM METİN</span></div>
+        </div>
+      </div>
+      <div class="library-hero-mark" aria-hidden="true">مكتبة</div>
+    </section>
+
+    <section class="library-main" id="catalog">
+      <div class="container">
+        <div class="catalog-heading">
+          <div><span class="section-kicker">ESER KATALOĞU</span><h2>Kaynakları keşfet.</h2><p>İlk katalog, örnek bibliyografik kayıtlarla çalışır. Tam kitap metinleri henüz sisteme eklenmemiştir.</p></div>
+          <a class="back-link" href="index.html">← Ana sayfaya dön</a>
+        </div>
+
+        <form class="catalog-tools" id="catalog-search" role="search">
+          <label class="catalog-searchbox" for="catalog-query"><span aria-hidden="true">⌕</span><input id="catalog-query" type="search" placeholder="Eser, Arapça başlık veya müellif ara…" autocomplete="off"><button type="button" id="clear-search" aria-label="Aramayı temizle" title="Aramayı temizle">×</button></label>
+          <label class="filter-label" for="subject-filter">İlim dalı</label>
+          <select id="subject-filter">
+            <option value="all">Bütün alanlar</option>
+            <option value="Hadis">Hadis</option>
+            <option value="Tefsir">Tefsir</option>
+            <option value="Fıkıh">Fıkıh</option>
+            <option value="Fıkıh Usulü">Fıkıh Usulü</option>
+            <option value="Arapça">Arapça</option>
+            <option value="Rical ve Tabakat">Rical ve Tabakat</option>
+          </select>
+          <button class="filter-reset" type="reset" id="reset-filters">Sıfırla</button>
+        </form>
+
+        <div class="catalog-resultbar"><p id="result-count" aria-live="polite">10 eser listeleniyor</p><span>Başlangıç kataloğu · Sürüm 0.2</span></div>
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+        <div class="catalog-empty" id="catalog-empty" hidden><span>⌕</span><h3>Eşleşen eser bulunamadı.</h3><p>Arama ifadesini veya ilim dalı filtresini değiştirebilirsin.</p><button type="button" id="empty-reset">Filtreleri temizle</button></div>
+
+        <aside class="catalog-note">
+          <span class="note-icon">i</span>
+          <div><strong>Kaynak ve veri notu</strong><p>Bu sayfadaki kayıtlar katalog yapısını göstermek amacıyla hazırlanmış temel eser kayıtlarıdır. Belirli bir baskı, tahkik, cilt veya sayfa bilgisi temsil etmez; tam metin içermez. Yeni kayıtlar, bibliyografik bilgileri kontrol edilerek ve kullanım hakları gözetilerek eklenecektir.</p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="index.html">مكتبة العلم <span>·</span> Mektebetü’l-İlim</a><p>Kaynağa bağlı araştırma, sürekli öğrenme.</p><span class="footer-copy">© <span id="year"></span> Mektebetü’l-İlim · Dijital Kütüphane</span></div></footer>
+</body>
+</html>
