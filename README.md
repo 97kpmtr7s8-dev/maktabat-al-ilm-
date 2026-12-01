@@ -80,3 +80,17 @@ Bu sürüm küçük ve orta boy koleksiyonlar için tarayıcı tabanlı bir prot
 5. `Commit changes` ile kaydedin. GitHub Pages dağıtımı tamamlandığında metin arama sayfasını açın.
 
 GitHub Pages statik dosya yayımlar; bu sürümde yüklenen kişisel dosyalar GitHub'a aktarılmaz. Ortak koleksiyona eklenen her metin dosyası ise herkese açık olur.
+
+
+## Sürüm 0.5 — PDF metin çıkarımı
+
+- Metin tabanlı PDF dosyaları, Mozilla PDF.js ile tarayıcı içinde okunur. PDF.js sürümü `6.5.438` olarak sabitlenmiştir; resmi proje CDN kullanımını ve tarayıcı entegrasyon örneklerini belgeler.
+- Her PDF sayfasının çıkarılan metni ayrı bir kayıt olarak saklanır ve `PDF sayfa N` etiketi taşır. Bu etiket basılı kitap sayfa numarası değildir.
+- PDF dosyasının kendisi yüklenmez veya sunucuya gönderilmez. Çıkarılan metin, mevcut IndexedDB tabanlı kişisel koleksiyona eklenir.
+- Kişisel koleksiyon JSON olarak dışa aktarılabilir. JSON yedeği de kaynak doğrulaması ve kullanım hakkı kontrolü yapılmadan açık depoya yüklenmemelidir.
+- PDF sınırları: dosya başına 30 MB, 500 PDF sayfası ve çıkarılan belge başına 5 milyon karakter.
+- Taranmış/görüntü tabanlı sayfalarda metin katmanı yoksa OCR gerekir; bu sürüm OCR yapmaz. Çok sütunlu dizgi, dipnotlar, Arapça metin sıralaması ve satır bölünmeleri her PDF'de elle kontrol edilmelidir.
+
+### Teknik dayanak
+
+PDF.js projesi ve resmi örnekleri: https://github.com/mozilla/pdf.js ve https://mozilla.github.io/pdf.js/examples/

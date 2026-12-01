@@ -12,6 +12,15 @@
   const countNode = $('#results-count');
   const uploadInput = $('#text-file-input');
   const uploadStatus = $('#upload-status');
+  const pdfInput = $('#pdf-file-input');
+  const pdfTitleInput = $('#pdf-title-input');
+  const pdfAuthorInput = $('#pdf-author-input');
+  const pdfDisciplineInput = $('#pdf-discipline-input');
+  const pdfEditionInput = $('#pdf-edition-input');
+  const pdfSourceInput = $('#pdf-source-input');
+  const extractPdfButton = $('#extract-pdf-button');
+  const pdfImportStatus = $('#pdf-import-status');
+  const exportLocalButton = $('#export-local-docs');
   const localList = $('#local-doc-list');
   const localCount = $('#local-doc-count');
   const clearLocalButton = $('#clear-local-docs');
@@ -22,6 +31,9 @@
   if (yearNode) yearNode.textContent = String(new Date().getFullYear());
 
   const MAX_FILE_BYTES = 10 * 1024 * 1024;
+  const MAX_PDF_BYTES = 30 * 1024 * 1024;
+  const MAX_PDF_PAGES = 500;
+  const PDFJS_VERSION = '6.5.438';
   const MAX_DOC_CHARS = 5_000_000;
   const MAX_TOTAL_LOCAL_CHARS = 20_000_000;
   const MAX_RESULTS = 100;
@@ -32,6 +44,8 @@
   let localDocuments = [];
   let db = null;
   let dbUnavailable = false;
+  let selectedPdfFile = null;
+  let pdfJsPromise = null;
   const normalizedPageCache = new WeakMap();
 
   function normalizeWithMap(input) {
@@ -181,6 +195,7 @@
     localList.replaceChildren();
     localCount.textContent = String(localDocuments.length);
     clearLocalButton.disabled = localDocuments.length === 0;
+    if (exportLocalButton) exportLocalButton.disabled = localDocuments.length === 0;
     if (!localDocuments.length) {
       const item = document.createElement('li');
       item.className = 'local-doc-empty';
@@ -368,6 +383,176 @@
     return [data];
   }
 
+
+  function setPdfStatus(message, state = 'info') {
+    if (!pdfImportStatus) return;
+    pdfImportStatus.textContent = message;
+    pdfImportStatus.dataset.state = state;
+  }
+
+  async function loadPdfJs() {
+    if (!pdfJsPromise) {
+      const moduleUrl = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.mjs`;
+      pdfJsPromise = import(moduleUrl).then(pdfjsLib => {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.worker.mjs`;
+        return pdfjsLib;
+      }).catch(error => {
+        pdfJsPromise = null;
+        throw new Error(`PDF okuma kütüphanesi yüklenemedi. İnternet bağlantısını ve tarayıcı uyumluluğunu kontrol edin. Ayrıntı: ${error.message}`);
+      });
+    }
+    return pdfJsPromise;
+  }
+
+  function joinPdfTextItems(items) {
+    let output = '';
+    let previousY = null;
+    for (const item of items) {
+      if (!item || typeof item.str !== 'string') continue;
+      const text = item.str.replace(/\u0000/g, '').trim();
+      if (!text) continue;
+      const transform = Array.isArray(item.transform) ? item.transform : null;
+      const y = transform && Number.isFinite(transform[5]) ? transform[5] : null;
+      if (output) {
+        if (y !== null && previousY !== null && Math.abs(y - previousY) > 2) {
+          output = output.replace(/[ \t]+$/u, '') + '\n';
+        } else if (!/[\s\n]$/u.test(output) && !/^[,.;:!?،؛؟»\])}]/u.test(text)) {
+          output += ' ';
+        }
+      }
+      output += text;
+      if (item.hasEOL) output += '\n';
+      previousY = y;
+    }
+    return output.replace(/[ \t]+\n/gu, '\n').replace(/\n{3,}/gu, '\n\n').trim();
+  }
+
+  async function extractPdfDocument(file) {
+    if (!file) throw new Error('Önce bir PDF dosyası seçin.');
+    if (file.size > MAX_PDF_BYTES) throw new Error('PDF 30 MB sınırını aşıyor. Daha küçük cilt veya bölümlere ayırın.');
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) throw new Error('Seçilen dosya PDF biçiminde değil.');
+
+    setPdfStatus('PDF okuma motoru yükleniyor…');
+    const pdfjsLib = await loadPdfJs();
+    setPdfStatus('PDF belleğe alınıyor…');
+    const data = new Uint8Array(await file.arrayBuffer());
+    const loadingTask = pdfjsLib.getDocument({ data, useSystemFonts: true, isEvalSupported: false });
+    const pdf = await loadingTask.promise;
+    if (pdf.numPages > MAX_PDF_PAGES) {
+      await pdf.destroy();
+      throw new Error(`PDF ${pdf.numPages} sayfa. Bu sürümde üst sınır ${MAX_PDF_PAGES} sayfadır; dosyayı daha küçük bölümlere ayırın.`);
+    }
+
+    const pages = [];
+    let totalChars = 0;
+    let emptyPages = 0;
+    try {
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+        setPdfStatus(`PDF sayfaları okunuyor: ${pageNumber} / ${pdf.numPages}`);
+        const page = await pdf.getPage(pageNumber);
+        const content = await page.getTextContent();
+        const text = joinPdfTextItems(content.items || []);
+        page.cleanup();
+        if (!text) {
+          emptyPages += 1;
+          continue;
+        }
+        totalChars += text.length;
+        if (totalChars > MAX_DOC_CHARS) throw new Error('Çıkarılan metin 5 milyon karakter sınırını aşıyor. PDF dosyasını cilt veya bölüm olarak ayırın.');
+        pages.push({ label: `PDF sayfa ${pageNumber}`, text });
+      }
+    } finally {
+      await pdf.destroy();
+    }
+
+    if (!pages.length) {
+      throw new Error('PDF içinde çıkarılabilir metin bulunamadı. Dosya taranmış/görüntü tabanlı olabilir; OCR uygulanması gerekir.');
+    }
+
+    const baseName = file.name.replace(/\.pdf$/i, '');
+    const raw = {
+      id: makeId('local-pdf'),
+      title: safeText(pdfTitleInput.value, baseName),
+      author: safeText(pdfAuthorInput.value, 'Müellif belirtilmemiş'),
+      discipline: safeText(pdfDisciplineInput.value, 'Belirtilmemiş'),
+      source: safeText(pdfSourceInput.value, `Kullanıcının aktardığı yerel PDF: ${file.name}`),
+      edition: safeText(pdfEditionInput.value, 'Baskı/neşir bilgisi kullanıcı tarafından belirtilmedi'),
+      rights: 'Yerel kişisel çalışma; paylaşım ve yayımlama hakkı ayrıca doğrulanmalı',
+      recordStatus: 'local-pdf-extract',
+      originalFileName: file.name,
+      pdfPageCount: pdf.numPages,
+      emptyPdfPages: emptyPages,
+      pages
+    };
+    const doc = validateDocument(raw, 'local');
+    doc.originalFileName = file.name;
+    doc.sourceFormat = 'PDF';
+    doc.pdfPageCount = pdf.numPages;
+    doc.emptyPdfPages = emptyPages;
+    return doc;
+  }
+
+  async function importSelectedPdf() {
+    if (!selectedPdfFile) return;
+    extractPdfButton.disabled = true;
+    pdfInput.disabled = true;
+    try {
+      const doc = await extractPdfDocument(selectedPdfFile);
+      const current = await getLocalDocs();
+      const currentChars = current.reduce((sum, item) => sum + item.pages.reduce((pageSum, page) => pageSum + page.text.length, 0), 0);
+      const newChars = doc.pages.reduce((sum, page) => sum + page.text.length, 0);
+      if (currentChars + newChars > MAX_TOTAL_LOCAL_CHARS) throw new Error('Bu tarayıcı için 20 milyon karakterlik kişisel koleksiyon sınırına ulaşılıyor. Önce bazı belgeleri dışa aktarın veya kaldırın.');
+      doc.id = makeId('local-pdf');
+      await saveLocalDoc(doc);
+      localDocuments = await getLocalDocs();
+      renderLocalDocList();
+      populateDisciplineFilter([...publicDocuments, ...localDocuments]);
+      runSearch();
+      const skipped = doc.emptyPdfPages ? ` ${doc.emptyPdfPages} boş/metinsiz PDF sayfası atlandı.` : '';
+      setPdfStatus(`“${doc.title}” eklendi: ${doc.pages.length} metin sayfası ve ${doc.pages.reduce((sum, page) => sum + page.text.length, 0).toLocaleString('tr-TR')} karakter çıkarıldı.${skipped} Artık arama kutusundan tarayabilirsiniz.`, 'success');
+      selectedPdfFile = null;
+      pdfInput.value = '';
+      pdfInput.disabled = false;
+      extractPdfButton.disabled = true;
+    } catch (error) {
+      setPdfStatus(`PDF aktarılamadı: ${error.message}`, 'error');
+      pdfInput.disabled = false;
+      extractPdfButton.disabled = !selectedPdfFile;
+    }
+  }
+
+  function exportLocalDocuments() {
+    if (!localDocuments.length) return;
+    const payload = {
+      schemaVersion: '1.0',
+      exportedAt: new Date().toISOString(),
+      note: 'Kişisel tarayıcı koleksiyonunun yedeği. Ortak koleksiyona eklemeden önce kaynak, sayfa eşleşmesi ve kullanım haklarını doğrulayın.',
+      documents: localDocuments.map(doc => ({
+        id: doc.id,
+        title: doc.title,
+        titleArabic: doc.titleArabic || '',
+        author: doc.author,
+        discipline: doc.discipline,
+        source: doc.source,
+        edition: doc.edition,
+        rights: doc.rights,
+        recordStatus: doc.recordStatus,
+        originalFileName: doc.originalFileName || '',
+        pages: doc.pages.map(page => ({ label: page.label, text: page.text }))
+      }))
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `mektebetul-ilim-kisisel-metinler-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    uploadStatus.textContent = 'Kişisel metin koleksiyonunun JSON yedeği indirildi.';
+  }
+
   async function importFiles(files) {
     if (!files.length) return;
     let imported = 0;
@@ -459,6 +644,16 @@
     queryInput.focus();
   }));
   uploadInput.addEventListener('change', () => importFiles([...uploadInput.files]));
+  if (pdfInput && extractPdfButton) {
+    pdfInput.addEventListener('change', () => {
+      selectedPdfFile = pdfInput.files && pdfInput.files[0] ? pdfInput.files[0] : null;
+      if (selectedPdfFile && !pdfTitleInput.value.trim()) pdfTitleInput.value = selectedPdfFile.name.replace(/\.pdf$/i, '');
+      extractPdfButton.disabled = !selectedPdfFile;
+      setPdfStatus(selectedPdfFile ? `${selectedPdfFile.name} seçildi. Bilinen künye alanlarını doldurup metin çıkarma işlemini başlatın.` : 'Henüz PDF seçilmedi.');
+    });
+    extractPdfButton.addEventListener('click', importSelectedPdf);
+  }
+  if (exportLocalButton) exportLocalButton.addEventListener('click', exportLocalDocuments);
   clearLocalButton.addEventListener('click', async () => {
     if (!window.confirm('Bu tarayıcıya aktardığınız bütün kişisel metinler silinsin mi?')) return;
     try {

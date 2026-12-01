@@ -24,10 +24,10 @@
   <main id="main">
     <section class="text-hero"><div class="container text-hero-inner">
       <div class="library-breadcrumb"><a href="index.html">Ana sayfa</a><span> / </span><span>Kitap Metinlerinde Arama</span></div>
-      <span class="section-kicker">MEKTEBETÜ’L-İLİM · SÜRÜM 0.4</span>
+      <span class="section-kicker">MEKTEBETÜ’L-İLİM · SÜRÜM 0.5</span>
       <h1>Metin içinde<br><em>ibareyi bul.</em></h1>
       <p>Arapça kelime ve ibareleri koleksiyondaki dijital metinlerde ara. Sonuçları eser, müellif, kaynak ve sayfa/bölüm etiketiyle incele.</p>
-      <div class="text-hero-chips"><span>Harekesiz arama</span><span>İbare arama</span><span>Cilt / sayfa etiketi</span><span>Yerel TXT / JSON aktarımı</span></div>
+      <div class="text-hero-chips"><span>Harekesiz arama</span><span>İbare arama</span><span>Cilt / sayfa etiketi</span><span>PDF metin çıkarımı</span><span>Yerel TXT / JSON aktarımı</span></div>
     </div></section>
 
     <section class="text-search-main" id="search"><div class="container text-layout">
@@ -59,22 +59,43 @@
         <section class="upload-panel" aria-labelledby="upload-heading">
           <span class="section-kicker">KİŞİSEL ÇALIŞMA ALANI</span>
           <h2 id="upload-heading">Kendi metnini ekle.</h2>
-          <p>TXT veya aşağıdaki JSON biçimindeki metin dosyalarını bu tarayıcıya aktar. Dosyalar sunucuya gönderilmez.</p>
+          <p>TXT, JSON veya metin tabanlı PDF dosyalarını bu tarayıcıya aktar. Dosyalar sunucuya gönderilmez.</p>
           <label class="upload-drop" for="text-file-input"><span class="upload-icon">＋</span><strong>Metin dosyası seç</strong><small>.txt veya .json · Birden fazla dosya seçebilirsin</small><input id="text-file-input" type="file" accept=".txt,.json,text/plain,application/json" multiple></label>
           <div id="upload-status" class="upload-status" role="status" aria-live="polite">Henüz kişisel metin eklenmedi.</div>
+
+          <section class="pdf-import-box" aria-labelledby="pdf-import-heading">
+            <div class="pdf-import-heading"><div><span class="section-kicker">YENİ · PDF OKUMA</span><h3 id="pdf-import-heading">PDF'den metin çıkar</h3></div><span class="pdf-mark" aria-hidden="true">PDF</span></div>
+            <p class="pdf-import-intro">Metin katmanı bulunan PDF'lerin sayfalarını çıkarır ve her parçayı PDF sayfa numarasıyla kişisel koleksiyonuna ekler.</p>
+            <label for="pdf-title-input">Eser adı</label>
+            <input id="pdf-title-input" type="text" placeholder="PDF dosya adından otomatik alınır">
+            <label for="pdf-author-input">Müellif</label>
+            <input id="pdf-author-input" type="text" placeholder="Bilinmiyorsa boş bırak">
+            <label for="pdf-discipline-input">İlim alanı</label>
+            <select id="pdf-discipline-input"><option>Belirtilmemiş</option><option>Hadis</option><option>Hadis usulü</option><option>Ricâl</option><option>Fıkıh</option><option>Fıkıh usulü</option><option>Tefsir</option><option>Kur'an ilimleri</option><option>Akaid ve kelâm</option><option>Arapça ve dil bilimleri</option><option>Tarih ve tabakât</option><option>Diğer</option></select>
+            <label for="pdf-edition-input">Baskı / neşir bilgisi</label>
+            <input id="pdf-edition-input" type="text" placeholder="Yayınevi, muhakkik, baskı, yıl (biliniyorsa)">
+            <label for="pdf-source-input">PDF'nin kaynağı</label>
+            <input id="pdf-source-input" type="text" placeholder="Dosyanın nereden alındığını belirt">
+            <label class="upload-drop pdf-drop" for="pdf-file-input"><span class="upload-icon">↥</span><strong>PDF dosyası seç</strong><small>.pdf · En fazla 30 MB ve 500 sayfa</small><input id="pdf-file-input" type="file" accept="application/pdf,.pdf"></label>
+            <button type="button" id="extract-pdf-button" class="extract-pdf-button" disabled>PDF metnini çıkar ve ekle</button>
+            <div id="pdf-import-status" class="pdf-import-status" role="status" aria-live="polite">Henüz PDF seçilmedi.</div>
+            <p class="pdf-caution">Taranmış/görüntü tabanlı PDF'lerde metin katmanı olmayabilir; bu durumda OCR gerekir. Gösterilen sayfa, PDF dosyasının sayfasıdır; basılı kitap sayfası olduğu varsayılmaz.</p>
+          </section>
+
           <div class="local-docs-heading"><strong>Bu tarayıcıdaki metinler</strong><span id="local-doc-count">0</span></div>
           <ul id="local-doc-list" class="local-doc-list"><li class="local-doc-empty">Aktarılan metin yok.</li></ul>
+          <button type="button" id="export-local-docs" class="export-local-docs" disabled>Kişisel metinleri JSON olarak dışa aktar</button>
           <button type="button" id="clear-local-docs" class="clear-local-docs" disabled>Bu tarayıcıdaki metinleri sil</button>
           <a class="template-link" href="metinler/belge-sablonu.json" download>JSON kayıt şablonunu indir ↗</a>
         </section>
 
         <section class="text-method-note">
-          <span class="note-icon">i</span><div><strong>Bu sürümün sınırları</strong><p>Bu modül PDF veya taranmış görüntüde OCR yapmaz. TXT ve JSON metinlerini tarar. Dosya aktarımı yalnızca kullandığın tarayıcıda saklanır; başka ziyaretçiler göremez. Ortak koleksiyona eklenecek metinler, kaynak ve kullanım hakkı kontrolünden sonra GitHub deposundaki <code>metinler/</code> klasörüne yerleştirilmelidir.</p></div>
+          <span class="note-icon">i</span><div><strong>Bu sürümün sınırları</strong><p>PDF.js yalnızca PDF içine gömülü metin katmanını çıkarır; taranmış sayfalarda OCR yapmaz. PDF işleme tarayıcıda gerçekleşir. Kişisel metinler bu cihazdaki IndexedDB alanında saklanır. JSON dışa aktarma, kişisel koleksiyonun yedeğini alır. Ortak koleksiyona eklenecek içeriklerde kaynak, sayfa eşleşmesi ve kullanım hakkı ayrıca doğrulanmalıdır.</p></div>
         </section>
       </aside>
     </div></section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="index.html">مكتبة العلم <span>·</span> Mektebetü’l-İlim</a><p>Kaynağa bağlı araştırma, sürekli öğrenme.</p><span class="footer-copy">© <span id="year"></span> Mektebetü’l-İlim · Metin Arama 0.4</span></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="index.html">مكتبة العلم <span>·</span> Mektebetü’l-İlim</a><p>Kaynağa bağlı araştırma, sürekli öğrenme.</p><span class="footer-copy">© <span id="year"></span> Mektebetü’l-İlim · Metin Arama 0.5</span></div></footer>
 </body>
 </html>
